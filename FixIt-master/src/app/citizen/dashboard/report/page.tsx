@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
+import Loading from '@/components/Loading';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -43,7 +44,7 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
-export default function ReportIssuePage() {
+function ReportIssuePageContent() {
   const [location, setLocation] = useState<LocationInfo | null>(null); // State now holds LocationInfo
   const [locationError, setLocationError] = useState<string | null>(null);
   const [isGettingLocation, setIsGettingLocation] = useState(false);
@@ -796,6 +797,14 @@ export default function ReportIssuePage() {
       </CardContent>
 
     </Card>
+  );
+}
+
+export default function ReportIssuePage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ReportIssuePageContent />
+    </Suspense>
   );
 }
 
